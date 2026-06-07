@@ -1,7 +1,7 @@
 # ResumeLens AI
 
 Secure resume analyzer built with React, Vite, Tailwind CSS, Supabase Auth,
-Supabase Postgres, private Supabase Storage, and a free rule-based analyzer.
+Postgres, private Storage, and a free rule-based analyzer.
 
 ## Setup Commands
 
@@ -22,14 +22,12 @@ src/hooks             Upload and analysis workflow
 src/lib               Supabase client
 src/pages             App routes
 src/utils             File checks, PDF parsing, scoring
-supabase/sql          Tables, RLS, storage policies
 ```
 
-## Supabase SQL
+## Supabase Setup
 
-Run `supabase/sql/schema.sql` for `resumes`, `analyses`, and RLS policies.
-Run `supabase/sql/storage.sql` for the private `resume-files` bucket and
-storage policies.
+Create `resumes` and `analyses` tables, enable RLS, and create a private
+`resume-files` bucket. Policies should limit users to their own rows and files.
 
 ## Security Notes
 
@@ -43,8 +41,8 @@ storage policies.
 
 ## Rule-Based Analyzer
 
-The analyzer extracts selectable PDF text with `pdfjs-dist`, compares it with
-the job description, and returns:
+The analyzer extracts selectable PDF text, compares it with the job description,
+and returns:
 
 - ATS score and match score out of 100
 - matching and missing skills
@@ -53,20 +51,6 @@ the job description, and returns:
 
 It scores skill overlap, keyword coverage, action verbs, and measurable impact.
 Scanned/image PDFs return a clear OCR-not-supported message.
-
-## Optional AI Upgrade Path
-
-This app does not need an AI API key. The shipped analyzer is rule-based.
-
-Later, you can add a Supabase Edge Function or Node backend for OpenAI, Gemini,
-Groq, or a local model gateway. Store provider keys server-side only:
-
-```bash
-supabase secrets set AI_PROVIDER_API_KEY=...
-```
-
-The React app should call the Edge Function with the user's JWT. Keep provider
-requests, prompts, and API keys server-side only.
 
 ## Deployment Env Vars
 
@@ -77,8 +61,13 @@ VITE_SUPABASE_URL
 VITE_SUPABASE_ANON_KEY
 ```
 
-No AI provider key is required for this version. If you add AI later, keep that
-key out of Vite and React.
+No AI key is required. If you add AI later, keep that key out of Vite and React.
+
+Add this password-reset redirect URL in Supabase Auth settings:
+
+```bash
+https://resumelens-ai.vercel.app/reset-password
+```
 
 ## Testing Checklist
 
@@ -94,7 +83,7 @@ key out of Vite and React.
 ## Troubleshooting
 
 - Missing env: copy `.env.example` to `.env` and restart Vite.
-- RLS error: rerun `schema.sql` and confirm the user is logged in.
-- Storage error: rerun `storage.sql` and confirm the bucket is private.
+- RLS error: confirm table policies exist and the user is logged in.
+- Storage error: confirm `resume-files` exists, is private, and has policies.
 - Empty resume text: use a selectable-text PDF.
 - Network failure: retry after checking Supabase project status and session.

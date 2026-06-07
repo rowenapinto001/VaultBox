@@ -1,7 +1,7 @@
 import * as pdfjs from 'pdfjs-dist'
-import workerUrl from 'pdfjs-dist/build/pdf.worker.mjs?url'
+import PdfWorker from 'pdfjs-dist/build/pdf.worker.mjs?worker'
 
-pdfjs.GlobalWorkerOptions.workerSrc = workerUrl
+pdfjs.GlobalWorkerOptions.workerPort = new PdfWorker()
 
 export const MAX_FILE_SIZE = 5 * 1024 * 1024
 
