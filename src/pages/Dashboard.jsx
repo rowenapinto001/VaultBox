@@ -29,18 +29,18 @@ export default function Dashboard() {
   }
 
   return (
-    <main className="mx-auto max-w-6xl space-y-6 px-4 py-8">
+    <main className="mx-auto max-w-[88vw] space-y-8 px-4 py-8 lg:py-10">
       <header>
-        <h1 className="text-3xl font-bold text-slate-950">Dashboard</h1>
-        <p className="mt-2 text-slate-600">Upload resumes and compare them with a target role.</p>
+        <h1 className="text-3xl font-bold text-slate-950 lg:text-4xl">Dashboard</h1>
+        <p className="mt-2 text-base text-slate-600 lg:text-lg">Upload resumes and compare them with a target role.</p>
       </header>
 
       {(formError || error) && <Message tone="error">{formError || error}</Message>}
 
-      <form className="grid gap-4 lg:grid-cols-2" onSubmit={submit}>
-        <div className="space-y-4">
+      <form className="grid gap-6 lg:grid-cols-2" onSubmit={submit}>
+        <div className="space-y-6">
           <input
-            className="w-full rounded border bg-white p-3"
+            className="w-full rounded border bg-white p-4 text-base"
             placeholder="Job title, e.g. Frontend Developer"
             value={jobTitle}
             disabled={loading}
@@ -49,7 +49,7 @@ export default function Dashboard() {
           <ResumeUpload files={resumeFiles} onChange={setResumeFiles} disabled={loading} />
           <button
             disabled={loading}
-            className="focus-ring w-full rounded bg-emerald-700 px-5 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:bg-slate-400"
+            className="focus-ring w-full rounded bg-emerald-700 px-5 py-4 text-base font-semibold text-white disabled:cursor-not-allowed disabled:bg-slate-400"
           >
             {loading ? 'Analyzing...' : analyzeLabel(resumeFiles.length)}
           </button>
@@ -62,7 +62,7 @@ export default function Dashboard() {
         />
       </form>
 
-      <div className="grid gap-6 lg:grid-cols-[.8fr_1.2fr]">
+      <div className="grid gap-8 lg:grid-cols-[.85fr_1.15fr]">
         <AnalysisHistory items={history} onOpen={setCurrent} onDelete={removeAnalysis} />
         <section>
           {!current && (

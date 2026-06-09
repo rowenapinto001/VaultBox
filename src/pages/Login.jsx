@@ -50,22 +50,24 @@ export default function Login() {
   if (!hasSupabaseEnv) return <Message tone="error">Missing Supabase environment variables.</Message>
 
   return (
-    <main className="mx-auto max-w-md px-4 py-10">
-      <form className="rounded border bg-white p-6" onSubmit={submit}>
-        <h1 className="text-2xl font-bold">Log in</h1>
+    <main className="flex min-h-[calc(100vh-65px)] items-center justify-center px-4 py-6">
+      <form className="flex min-h-[78vh] w-full max-w-[82vw] flex-col justify-center rounded border bg-white p-6 text-center shadow-sm sm:p-12 lg:p-16" onSubmit={submit}>
+        <h1 className="text-3xl font-bold sm:text-5xl">Log in</h1>
         {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
         {notice && <p className="mt-3 text-sm text-emerald-700">{notice}</p>}
-        <input className="mt-5 w-full rounded border p-3" type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+        <input className="mx-auto mt-8 w-full max-w-3xl rounded border p-4 text-center text-base sm:text-lg" type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         <PasswordInput value={password} onChange={setPassword} />
-        <button disabled={loading} className="focus-ring mt-5 w-full rounded bg-emerald-700 px-4 py-3 font-semibold text-white disabled:bg-slate-400">
+        <button disabled={loading} className="focus-ring mx-auto mt-6 w-full max-w-3xl rounded bg-emerald-700 px-4 py-4 text-base font-semibold text-white disabled:bg-slate-400 sm:text-lg">
           {loading ? 'Logging in...' : 'Log in'}
         </button>
-        <button type="button" className="mt-3 text-sm text-emerald-700" onClick={resendConfirmation}>
-          Resend confirmation email
-        </button>
-        <button type="button" className="ml-4 mt-3 text-sm text-emerald-700" onClick={resetPassword}>
-          Reset password
-        </button>
+        <div className="mt-4 flex flex-col items-center gap-2 text-sm sm:flex-row sm:justify-center">
+          <button type="button" className="text-emerald-700" onClick={resendConfirmation}>
+            Resend confirmation email
+          </button>
+          <button type="button" className="text-emerald-700" onClick={resetPassword}>
+            Reset password
+          </button>
+        </div>
         <p className="mt-4 text-sm">Need an account? <Link className="text-emerald-700" to="/signup">Sign up</Link></p>
       </form>
     </main>

@@ -36,13 +36,13 @@ export default function Signup() {
   if (!hasSupabaseEnv) return <Message tone="error">Missing Supabase environment variables.</Message>
 
   return (
-    <main className="mx-auto max-w-md px-4 py-10">
-      <form className="rounded border bg-white p-6" onSubmit={submit}>
-        <h1 className="text-2xl font-bold">Create account</h1>
+    <main className="flex min-h-[calc(100vh-65px)] items-center justify-center px-4 py-6">
+      <form className="flex min-h-[82vh] w-full max-w-[88vw] flex-col justify-center rounded border bg-white p-6 text-center shadow-sm sm:p-12 lg:p-16" onSubmit={submit}>
+        <h1 className="text-3xl font-bold sm:text-5xl">Create account</h1>
         {notice && <p className="mt-3 text-sm text-slate-700">{notice}</p>}
-        <input className="mt-5 w-full rounded border p-3" type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+        <input className="mx-auto mt-8 w-full max-w-3xl rounded border p-4 text-center text-base sm:text-lg" type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         <PasswordInput value={password} onChange={setPassword} minLength="8" />
-        <button disabled={loading} className="focus-ring mt-5 w-full rounded bg-emerald-700 px-4 py-3 font-semibold text-white disabled:bg-slate-400">
+        <button disabled={loading} className="focus-ring mx-auto mt-6 w-full max-w-3xl rounded bg-emerald-700 px-4 py-4 text-base font-semibold text-white disabled:bg-slate-400 sm:text-lg">
           {loading ? 'Creating account...' : 'Sign up'}
         </button>
         <button type="button" className="mt-3 text-sm text-emerald-700" onClick={resendConfirmation}>

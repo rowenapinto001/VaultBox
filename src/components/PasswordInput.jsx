@@ -4,9 +4,9 @@ export default function PasswordInput({ value, onChange, minLength }) {
   const [visible, setVisible] = useState(false)
 
   return (
-    <div className="relative mt-3">
+    <div className="relative mx-auto mt-3 w-full max-w-3xl">
       <input
-        className="w-full rounded border p-3 pr-20"
+        className="w-full rounded border p-4 pr-20 text-center text-base sm:text-lg"
         type={visible ? 'text' : 'password'}
         placeholder="Password"
         value={value}
